@@ -62,26 +62,30 @@ a{color:inherit}
 .hero{display:grid;grid-template-columns:1fr}
 .h-ar{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:40px 20px 28px;color:var(--cream);background-color:var(--pine);background-image:var(--noise)}
 .h-tag{font-family:"Lalezar",sans-serif;font-size:clamp(20px,4.6vw,26px);line-height:1.1;color:var(--sahara)}
-.hero h1{font-family:"Lalezar",sans-serif;font-weight:400;font-size:clamp(40px,11vw,76px);line-height:1;color:var(--cream);margin:22px 0 0;max-width:11em}
-.hero h1 em{font-style:normal;color:var(--sahara)}
-.h-hours{margin-top:18px;font-size:14px;color:var(--cream);opacity:.85}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hero h1{font-family:"Lalezar",sans-serif;font-weight:400;font-size:min(27vw,170px);line-height:1.3;color:var(--sahara);direction:rtl;text-align:left;margin:auto 0 18px;padding-top:28px;white-space:nowrap}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
 .h-ar .btn{border-color:var(--cream);color:var(--cream)}
 .h-ar .btn:hover{background:var(--cream);color:var(--pine)}
 .h-ar .btn.primary{background:var(--sahara);border-color:var(--sahara);color:var(--pine)}
 .h-ar .btn.primary:hover{background:var(--cream);border-color:var(--cream);color:var(--pine)}
-.h-big{margin-top:auto;padding-top:36px;font-family:"Lalezar",sans-serif;font-size:min(24vw,140px);line-height:1.15;color:var(--sahara);direction:rtl;text-align:left;white-space:nowrap}
 .h-photo{position:relative;border-top:14px solid var(--sahara);height:70vw;max-height:440px;background:var(--ink);overflow:hidden}
 .h-photo img{width:100%;height:100%;object-fit:cover;object-position:58% 60%;filter:grayscale(1) contrast(1.12) brightness(.95)}
 .h-photo::after{content:"";position:absolute;inset:0;background:var(--bronze);mix-blend-mode:multiply;opacity:.45}
 @media(min-width:860px){
-  .hero{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);min-height:min(84vh,720px)}
+  .hero{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);min-height:min(72vh,600px)}
   .h-ar{padding:48px 40px 36px max(36px,calc((100vw - 1080px)/2 + 20px))}
-  .hero h1{font-size:clamp(54px,5.4vw,84px)}
-  .h-big{font-size:clamp(110px,10.5vw,170px)}
+  .hero h1{font-size:clamp(130px,13vw,220px)}
   .h-photo{border-top:0;border-left:16px solid var(--sahara);height:auto;max-height:none}
 }
 @media(min-width:760px){.fact{padding:32px max(24px,calc((100vw - 1080px)/6))}}
+.infocards{display:grid;gap:16px;padding-top:34px;padding-bottom:30px}
+@media(min-width:760px){.infocards{grid-template-columns:repeat(3,1fr);gap:20px}}
+.ic{border:2px solid var(--ink);background:var(--paper);padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px}
+.ic h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-family:"Lalezar",sans-serif;font-weight:400;font-size:24px;line-height:1.1;color:var(--ink);border-bottom:2px solid var(--ink);padding-bottom:10px}
+.ic h3 b{font-weight:400;font-size:22px;color:var(--bronze);white-space:nowrap}
+.ic p{font-size:20px;font-weight:700;line-height:1.25;color:var(--ink)}
+.ic p span{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-bottom:2px}
+.ic-link{margin-top:auto;align-self:flex-start;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--bronze)}
 /* botones planos */
 .btn{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;height:54px;padding:0 24px;font-weight:700;font-size:15.5px;letter-spacing:.02em;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:transparent;transition:background .15s,color .15s}
 .btn::after{content:"→";font-size:18px;letter-spacing:0;transition:transform .15s}
@@ -294,15 +298,18 @@ body.hasbar footer{padding-bottom:76px}
 <section class="hero">
   <div class="h-ar">
     <p class="h-tag">Restaurante árabe · Chapinero, Bogotá</p>
-    <h1>El Medio Oriente <em>a un clic</em> de distancia</h1>
+    <h1 aria-label="Taj Arabe" lang="ar">طاج عربي</h1>
     <div class="cta">
       <a class="btn primary" href="#reservas">Reservar mesa</a>
       <a class="btn" href="#menu">Ver el menú</a>
     </div>
-    <p class="h-hours">Lunes a sábado 12 m. a 9 pm · Domingos 12 m. a 5 pm</p>
-    <div class="h-big" aria-hidden="true" lang="ar">طاج عربي</div>
   </div>
   <div class="h-photo"><img src="img/hero-jerusalen.jpg" alt="Jerusalén al atardecer"></div>
+</section>
+<section class="wrap infocards">
+  <article class="ic"><h3>Horario <b lang="ar">الدوام</b></h3><p><span>Lunes a sábado</span>12 m. a 9 pm</p><p><span>Domingos</span>12 m. a 5 pm</p></article>
+  <article class="ic"><h3>Dirección <b lang="ar">العنوان</b></h3><p><span>Chapinero, Bogotá</span>Ak 7 #45-88</p><a class="ic-link" href="https://www.google.com/maps/search/?api=1&amp;query=Taj+Arabe+Ak+7+%2345-88+Chapinero+Bogot%C3%A1" target="_blank" rel="noopener">Cómo llegar →</a></article>
+  <article class="ic"><h3>Pedidos y reservas <b lang="ar">واتساب</b></h3><p><span>WhatsApp</span>+57 317 717 1058</p><a class="ic-link" href="https://wa.me/573177171058" target="_blank" rel="noopener">Escribir →</a></article>
 </section>
 
 
