@@ -53,18 +53,16 @@ a{color:inherit}
 }
 
 /* hero */
-.hero{padding:clamp(40px,7vw,84px) 0 0;overflow:hidden}
-.hero-in{display:grid;gap:36px;align-items:end}
-.hero-txt{text-align:center;padding-bottom:8px}
-.art{position:relative;width:min(300px,76%);margin:0 auto;aspect-ratio:4/5}
-.art .blk{position:absolute;left:-18%;bottom:0;width:58%;height:46%;background:var(--bronze);border-radius:0 100% 0 0}
-.art .arch{position:absolute;right:0;top:0;bottom:0;width:86%;border-radius:999px 999px 0 0;overflow:hidden;border:0}
-.art .arch img{width:100%;height:100%;object-fit:cover}
-.art .dot{position:absolute;left:-6%;bottom:14%;width:40%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:5px solid var(--pine)}
-.art .dot img{width:100%;height:100%;object-fit:cover}
-@media(min-width:860px){.hero-in{grid-template-columns:1.1fr .9fr;gap:56px}.hero-txt{text-align:left;padding-bottom:clamp(48px,7vw,96px)}.art{width:min(430px,100%);margin:0 0 0 auto}.hero .cta{justify-content:flex-start}.hero .intro{margin-left:0!important}.slogan{margin-left:0!important}}
-.hero h1{font-family:"Sketsa",serif;font-weight:400;font-size:clamp(96px,24vw,150px);line-height:1;color:var(--sahara);margin-top:26px}
-.slogan{margin:18px auto 0;max-width:19em;font-size:clamp(20px,4.4vw,26px);font-weight:700;line-height:1.25;color:var(--cream)}
+.hero{padding:0;overflow:hidden}
+.hero-in{display:grid}
+.hero-txt{padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(36px,6vw,72px);width:100%}
+.hero h1{font-family:"Sketsa",serif;font-weight:400;font-size:clamp(88px,22vw,130px);line-height:1;color:var(--sahara);margin-top:22px}
+.slogan{margin:22px 0 0;font-size:clamp(34px,9.4vw,64px);font-weight:800;line-height:1.02;letter-spacing:-.02em;text-transform:uppercase;color:var(--cream)}
+.hero .cta{justify-content:flex-start}.hero .intro{margin-left:0!important}
+.hero-blk{background:var(--bronze);min-height:340px;display:grid;place-items:center;padding:44px 20px;position:relative}
+.hero-blk .pic{width:min(260px,70%);aspect-ratio:3/4;transform:rotate(-4deg);border:8px solid var(--cream);box-shadow:12px 12px 0 var(--pine)}
+.hero-blk .pic img{width:100%;height:100%;object-fit:cover}
+@media(min-width:860px){.hero-in{grid-template-columns:1.25fr .75fr;min-height:640px}.hero-txt{align-self:center;padding-left:max(20px,calc((100vw - 1080px)/2 + 20px));max-width:none}.hero-blk{min-height:0}.hero-blk .pic{width:min(340px,76%)}}
 .orn{display:flex;align-items:center;justify-content:center;gap:16px;margin:30px auto 22px;max-width:380px}
 .orn i{flex:1;height:1px;background:var(--bronze)}
 .orn b{width:11px;height:11px;background:var(--bronze);transform:rotate(45deg)}
@@ -125,8 +123,7 @@ section.cat h2::after,.band h2::after{content:"";display:block;width:44px;height
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
 @media(min-width:700px){.cards{grid-template-columns:repeat(3,1fr);gap:20px}}
 .card{display:flex;flex-direction:column;text-align:left;background:none;border:0}
-.card .ph{aspect-ratio:1/1.1;overflow:hidden;background:var(--cream-2);border-radius:999px 999px 0 0;transition:transform .2s}
-.cards .card:nth-child(even) .ph{border-radius:0 46% 0 46%}
+.card .ph{aspect-ratio:1/1;overflow:hidden;background:var(--cream-2);transition:transform .2s}
 .card:hover .ph{transform:translateY(-3px)}
 .card .ph img{width:100%;height:100%;object-fit:cover}
 .card .bd{display:flex;flex-direction:column;gap:4px;padding:12px 2px 6px;flex:1}
@@ -137,6 +134,7 @@ section.cat h2::after,.band h2::after{content:"";display:block;width:44px;height
 .card .plus{width:34px;height:34px;display:grid;place-items:center;background:var(--pine);color:var(--sahara);font-size:22px;line-height:1;font-weight:300}
 .card:hover .plus{background:var(--bronze)}
 .cards+.grid{margin-top:26px}
+#menu{padding-bottom:84px}
 /* bloques */
 .band{padding:68px 0}
 .band.sahara{background:var(--sahara);color:var(--pine)}
@@ -271,18 +269,18 @@ body.hasbar footer{padding-bottom:76px}
 </header>
 
 <section class="hero green">
-  <div class="wrap hero-in">
-    <div class="hero-txt">
+  <div class="hero-in">
+    <div class="hero-txt wrap">
       <p class="tag">Cocina árabe · Chapinero, Bogotá</p>
       <h1>Taj Arabe</h1>
-      <p class="slogan">El Medio Oriente a un clic de distancia</p>
+      <p class="slogan">El Medio Oriente<br>a un clic de distancia</p>
       <p class="intro">Hummus, falafel, kebab, maqluba y más. Pide en línea o reserva tu mesa.</p>
       <div class="cta">
         <a class="btn primary" href="#menu">Ver el menú</a>
         <a class="btn" href="#reservas">Reservar mesa</a>
       </div>
     </div>
-    <div class="art" aria-hidden="true"><i class="blk"></i><div class="arch"><img src="img/sultan-ny.jpg" alt=""></div><div class="dot"><img src="img/brochetas-kebab.jpg" alt=""></div></div>
+    <div class="hero-blk" aria-hidden="true"><div class="pic"><img src="img/brochetas-kebab.jpg" alt=""></div></div>
   </div>
 </section>
 
