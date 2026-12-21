@@ -80,6 +80,17 @@ a{color:inherit}
   .h-big{font-size:clamp(110px,10.5vw,170px)}
   .h-photo{border-top:0;border-left:16px solid var(--sahara);height:auto;max-height:none}
 }
+.facts{display:grid;grid-template-columns:1fr}
+@media(min-width:760px){.facts{grid-template-columns:repeat(3,1fr)}}
+.fact{padding:26px 20px;color:#fff}
+@media(min-width:760px){.fact{padding:32px max(24px,calc((100vw - 1080px)/6))}}
+.fact:nth-child(1){background-color:#0E0E0E;background-image:var(--noise)}
+.fact:nth-child(2){background-color:#1F7A4C;background-image:var(--noise)}
+.fact:nth-child(3){background-color:#E23B2E;background-image:var(--noise)}
+.fact small{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;opacity:.85;margin-bottom:8px}
+.fact small b{font-family:"Lalezar",sans-serif;font-size:22px;opacity:1}
+.fact p{font-size:19px;font-weight:700;line-height:1.3}
+.fact a{color:#fff;text-decoration:none;border-bottom:2px solid #fff}
 /* botones planos */
 .btn{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;height:54px;padding:0 24px;font-weight:700;font-size:15.5px;letter-spacing:.02em;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:transparent;transition:background .15s,color .15s}
 .btn::after{content:"→";font-size:18px;letter-spacing:0;transition:transform .15s}
@@ -294,6 +305,12 @@ body.hasbar footer{padding-bottom:76px}
   </div>
   <div class="h-photo"><img src="img/hero-jerusalen.jpg" alt="Jerusalén al atardecer"></div>
 </section>
+<section class="facts">
+  <div class="fact"><small>Horario <b lang="ar">الدوام</b></small><p>Lunes a sábado, 12 m. a 9 pm<br>Domingos, 12 m. a 5 pm</p></div>
+  <div class="fact"><small>Dirección <b lang="ar">العنوان</b></small><p>Ak 7 #45-88, Chapinero<br>Bogotá</p></div>
+  <div class="fact"><small>Pedidos y reservas <b lang="ar">واتساب</b></small><p>WhatsApp<br><a href="https://wa.me/573177171058" target="_blank" rel="noopener">+57 317 717 1058</a></p></div>
+</section>
+
 
 <div id="menuwrap">
   <div class="catbar"><nav class="tabs" id="chips" aria-label="Categorías del menú"></nav></div>
