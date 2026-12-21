@@ -51,7 +51,7 @@ a{color:inherit}
 .burger span{position:absolute;left:10px;right:10px;height:3px;background:#fff}
 .burger span:first-child{top:16px}.burger span:last-child{top:26px}
 @media(max-width:759px){
-  .top{position:relative}body .catbar{top:0}html{scroll-padding-top:63px}.band{scroll-margin-top:-62px}
+  .top{position:relative}body .catbar{position:static}html{scroll-padding-top:12px}.band{scroll-margin-top:0}
   .links{display:none}.burger{display:block}
   .top.open .links{display:flex;flex-direction:column;gap:0;position:absolute;top:64px;left:0;right:0;background:var(--ink);border-bottom:3px solid var(--bronze);padding:6px 20px 14px}
   .top.open .links a{padding:15px 0;font-size:16px;border-bottom:1px solid rgba(255,255,255,.14)}
@@ -89,7 +89,7 @@ a{color:inherit}
 .ic p span{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-bottom:2px}
 .ic-link{margin-top:auto;align-self:flex-start;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--bronze)}
 html,body{overflow-x:clip;max-width:100%}
-.hero,.band,footer,.infocards,#menuwrap{overflow-x:clip}
+.hero,.band,footer,.infocards{overflow-x:clip}
 /* animaciones de entrada y salida */
 .rv.rv{opacity:0;transform:translate3d(0,46px,0);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),clip-path .9s cubic-bezier(.2,.7,.2,1),background .25s;transition-delay:0s}
 .rv.rv.out{transform:translate3d(0,-34px,0)}
