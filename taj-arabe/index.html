@@ -86,6 +86,21 @@ a{color:inherit}
 .ic p{font-size:20px;font-weight:700;line-height:1.25;color:var(--ink)}
 .ic p span{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-bottom:2px}
 .ic-link{margin-top:auto;align-self:flex-start;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--bronze)}
+/* animaciones de entrada y salida */
+.rv.rv{opacity:0;transform:translate3d(0,46px,0);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),clip-path .9s cubic-bezier(.2,.7,.2,1),background .25s;transition-delay:0s}
+.rv.rv.out{transform:translate3d(0,-34px,0)}
+.rv.rv[data-rv=left]{transform:translate3d(-70px,0,0)}
+.rv.rv[data-rv=right]{transform:translate3d(70px,0,0)}
+.rv.rv[data-rv=zoom]{transform:scale(.9) translate3d(0,30px,0)}
+.rv.rv[data-rv=clip]{opacity:1;transform:translate3d(0,28px,0);clip-path:inset(0 0 105% 0)}
+.rv.rv[data-rv=wipe]{opacity:1;transform:none;clip-path:inset(0 0 0 100%)}
+.rv.rv[data-rv=photo]{opacity:1;transform:scale(1.08);clip-path:inset(0 0 0 100%);transition-duration:1.1s,1.4s,1.1s,.25s}
+.rv.rv.in{opacity:1;transform:none;clip-path:inset(0 0 0 0);transition-delay:var(--d,0s)}
+.rv.rv[data-rv=clip].in{clip-path:inset(-10% -5% -10% -5%)}
+.rv.rv[data-rv=clip].out{clip-path:inset(105% 0 0 0);transform:translate3d(0,-20px,0)}
+.rv.rv[data-rv=wipe].out{clip-path:inset(0 100% 0 0)}
+.rv.rv[data-rv=photo].out{clip-path:inset(0 100% 0 0);transform:scale(1.05)}
+@media(prefers-reduced-motion:reduce){.rv.rv{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}}
 /* botones planos */
 .btn{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;height:54px;padding:0 24px;font-weight:700;font-size:15.5px;letter-spacing:.02em;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:transparent;transition:background .15s,color .15s}
 .btn::after{content:"→";font-size:18px;letter-spacing:0;transition:transform .15s}
@@ -154,7 +169,8 @@ section.cat h2,.band h2{font-family:"Lalezar",sans-serif;font-weight:400;font-si
 .band-ar{display:block;text-align:right;font-family:"Lalezar",sans-serif;font-size:29vw;line-height:.8;direction:rtl;pointer-events:none;user-select:none;margin:-8px 0 10px;position:relative;z-index:0;padding:0 20px}
 @media(min-width:860px){.band-ar{position:absolute;right:2%;top:30px;margin:0;padding:0;font-size:min(18vw,240px);opacity:.9}}
 .band.bk .band-ar{color:var(--bronze)}
-.band.rd .band-ar{color:#fff;opacity:.3}
+.band.rd{background-color:var(--sahara);background-image:var(--noise)}
+.band.rd .band-ar{color:var(--bronze);opacity:.4}
 .band#visitanos .band-ar{color:var(--green);opacity:.22}
 .panel{background:var(--paper);border:2px solid var(--ink);padding:22px;color:var(--ink)}
 .bk .panel{background:#1B2617;border-color:#fff;color:#fff}
@@ -193,7 +209,7 @@ input:focus,select:focus,textarea:focus{outline-offset:0}
 footer{position:relative;overflow:hidden;color:var(--cream);font-size:15px;background-color:var(--pine);background-image:var(--noise)}
 footer .wrap{z-index:1;position:relative}
 .f-grid{display:grid;gap:34px;padding:56px 0 8px}
-.f-logo{font-family:"Sketsa",serif;font-size:64px;line-height:1;color:var(--bronze)}
+.f-logo{font-family:"Sketsa",serif;font-size:64px;line-height:1;color:var(--sahara)}
 .f-lema{margin-top:34px;font-family:"Lalezar",sans-serif;font-size:22px;line-height:1.1;color:var(--sahara);max-width:12em}
 .f-col h4{display:flex;justify-content:space-between;align-items:baseline;font-family:"Lalezar",sans-serif;font-weight:400;font-size:24px;color:var(--sahara);border-bottom:2px solid var(--sahara);padding-bottom:8px;margin-bottom:14px}
 .f-col h4 b{font-weight:400;font-size:22px;color:var(--cream);opacity:.7}
@@ -390,7 +406,6 @@ body.hasbar footer{padding-bottom:76px}
     <div class="f-grid">
       <div class="f-col">
         <div class="f-logo brand">Taj Arabe</div>
-        <p class="f-lema">El Medio Oriente a un clic de distancia</p>
       </div>
       <div class="f-col">
         <h4>Visítanos <b lang="ar">زورونا</b></h4>
@@ -733,6 +748,29 @@ const topEl = $("#top");
 new IntersectionObserver(([e]) => topEl.classList.toggle("scrolled", !e.isIntersecting), {rootMargin:"-70px 0px 0px 0px"}).observe($(".hero h1"));
 $("#burger").onclick = () => { const o = topEl.classList.toggle("open"); $("#burger").setAttribute("aria-expanded", o); };
 $("#links").addEventListener("click", () => topEl.classList.remove("open"));
+
+/* animaciones de entrada y salida al hacer scroll */
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const rv = (sel, kind, step = 70, cap = 420) => document.querySelectorAll(sel).forEach((el, i) => {
+    el.classList.add("rv"); if (kind) el.dataset.rv = kind;
+    const idx = el.parentElement ? [...el.parentElement.children].indexOf(el) : i;
+    el.style.setProperty("--d", Math.min(idx * step, cap) + "ms");
+  });
+  rv(".hero .h-tag", "", 120); rv(".hero h1", "clip", 0); rv(".hero .cta", "", 0); rv(".h-photo", "photo", 0);
+  rv(".infocards .ic", "zoom", 110);
+  rv("#menu .cat-hd", "clip", 0); rv("#menu .note", "", 0);
+  rv("#menu .card", "zoom", 70, 280); rv("#menu .item", "", 50, 250);
+  rv(".band .band-ar", "wipe", 0); rv(".band h2", "clip", 0); rv(".band .lead", "", 0);
+  rv(".band .panel", "zoom", 120); rv(".band .btn", "", 0);
+  rv("footer .f-col", "", 120); rv("footer .f-ar", "clip", 0);
+  const io2 = new IntersectionObserver(es => es.forEach(e => {
+    const el = e.target;
+    if (e.isIntersecting) { el.classList.remove("out"); el.classList.add("in"); }
+    else { el.classList.remove("in"); el.classList.toggle("out", e.boundingClientRect.top < 0); }
+  }), {rootMargin: "-6% 0px -4% 0px", threshold: 0});
+  document.querySelectorAll(".rv").forEach(el => io2.observe(el));
+})();
 </script>
 </body>
 </html>
