@@ -56,12 +56,15 @@ a{color:inherit}
 .hero{padding:clamp(40px,7vw,84px) 0 0;overflow:hidden}
 .hero-in{display:grid;gap:36px;align-items:end}
 .hero-txt{text-align:center;padding-bottom:8px}
-.arch{width:min(300px,78%);margin:0 auto;aspect-ratio:3/3.7;border-radius:999px 999px 0 0;overflow:hidden;border:2px solid var(--bronze);border-bottom:0;padding:9px 9px 0;background:transparent}
-.arch img{width:100%;height:100%;object-fit:cover;border-radius:999px 999px 0 0}
-@media(min-width:860px){.hero-in{grid-template-columns:1.1fr .9fr;gap:56px}.hero-txt{text-align:left;padding-bottom:clamp(48px,7vw,96px)}.arch{width:min(400px,100%);margin:0 0 0 auto}.hero .cta{justify-content:flex-start}.hero .intro{margin-left:0!important}.slogan{margin-left:0!important}}
+.art{position:relative;width:min(300px,76%);margin:0 auto;aspect-ratio:4/5}
+.art .blk{position:absolute;left:-18%;bottom:0;width:58%;height:46%;background:var(--bronze);border-radius:0 100% 0 0}
+.art .arch{position:absolute;right:0;top:0;bottom:0;width:86%;border-radius:999px 999px 0 0;overflow:hidden;border:0}
+.art .arch img{width:100%;height:100%;object-fit:cover}
+.art .dot{position:absolute;left:-6%;bottom:14%;width:40%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:5px solid var(--pine)}
+.art .dot img{width:100%;height:100%;object-fit:cover}
+@media(min-width:860px){.hero-in{grid-template-columns:1.1fr .9fr;gap:56px}.hero-txt{text-align:left;padding-bottom:clamp(48px,7vw,96px)}.art{width:min(430px,100%);margin:0 0 0 auto}.hero .cta{justify-content:flex-start}.hero .intro{margin-left:0!important}.slogan{margin-left:0!important}}
 .hero h1{font-family:"Sketsa",serif;font-weight:400;font-size:clamp(96px,24vw,150px);line-height:1;color:var(--sahara);margin-top:26px}
 .slogan{margin:18px auto 0;max-width:19em;font-size:clamp(20px,4.4vw,26px);font-weight:700;line-height:1.25;color:var(--cream)}
-.kids{background:var(--bronze-d);color:var(--cream);text-align:center;padding:14px 20px;font-weight:600;font-size:15px;letter-spacing:.02em}
 .orn{display:flex;align-items:center;justify-content:center;gap:16px;margin:30px auto 22px;max-width:380px}
 .orn i{flex:1;height:1px;background:var(--bronze)}
 .orn b{width:11px;height:11px;background:var(--bronze);transform:rotate(45deg)}
@@ -121,11 +124,12 @@ section.cat h2::after,.band h2::after{content:"";display:block;width:44px;height
 /* tarjetas con foto */
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
 @media(min-width:700px){.cards{grid-template-columns:repeat(3,1fr);gap:20px}}
-.card{display:flex;flex-direction:column;text-align:left;background:var(--paper);border:1px solid var(--line);transition:transform .15s,box-shadow .15s}
-.card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(30,41,24,.12)}
-.card .ph{aspect-ratio:1/1;overflow:hidden;background:var(--cream-2)}
+.card{display:flex;flex-direction:column;text-align:left;background:none;border:0}
+.card .ph{aspect-ratio:1/1.1;overflow:hidden;background:var(--cream-2);border-radius:999px 999px 0 0;transition:transform .2s}
+.cards .card:nth-child(even) .ph{border-radius:0 46% 0 46%}
+.card:hover .ph{transform:translateY(-3px)}
 .card .ph img{width:100%;height:100%;object-fit:cover}
-.card .bd{display:flex;flex-direction:column;gap:4px;padding:12px 12px 14px;flex:1}
+.card .bd{display:flex;flex-direction:column;gap:4px;padding:12px 2px 6px;flex:1}
 .card .n{font-size:16px;font-weight:700;color:var(--pine);line-height:1.2}
 .card .ds{font-size:13px;color:var(--muted);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card .ft2{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:8px}
@@ -278,7 +282,7 @@ body.hasbar footer{padding-bottom:76px}
         <a class="btn" href="#reservas">Reservar mesa</a>
       </div>
     </div>
-    <div class="arch" aria-hidden="true"><img src="img/mezza-arabe.jpg" alt=""></div>
+    <div class="art" aria-hidden="true"><i class="blk"></i><div class="arch"><img src="img/sultan-ny.jpg" alt=""></div><div class="dot"><img src="img/brochetas-kebab.jpg" alt=""></div></div>
   </div>
 </section>
 
@@ -289,8 +293,6 @@ body.hasbar footer{padding-bottom:76px}
     <div class="fact"><small>Pedidos y reservas</small><p>WhatsApp<br><a href="https://wa.me/573177171058" target="_blank" rel="noopener">+57 317 717 1058</a></p></div>
   </div>
 </section>
-
-<div class="kids">Apoyamos a Palestina y a sus niños.</div>
 
 <div id="menuwrap">
   <div class="catbar"><nav class="tabs" id="chips" aria-label="Categorías del menú"></nav></div>
