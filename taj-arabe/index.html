@@ -86,6 +86,8 @@ a{color:inherit}
 .ic p{font-size:20px;font-weight:700;line-height:1.25;color:var(--ink)}
 .ic p span{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-bottom:2px}
 .ic-link{margin-top:auto;align-self:flex-start;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--bronze)}
+html,body{overflow-x:clip;max-width:100%}
+.hero,.band,footer,.infocards,#menuwrap{overflow-x:clip}
 /* animaciones de entrada y salida */
 .rv.rv{opacity:0;transform:translate3d(0,46px,0);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),clip-path .9s cubic-bezier(.2,.7,.2,1),background .25s;transition-delay:0s}
 .rv.rv.out{transform:translate3d(0,-34px,0)}
@@ -162,15 +164,15 @@ section.cat h2,.band h2{font-family:"Lalezar",sans-serif;font-weight:400;font-si
 .band .wrap{position:relative;z-index:1}
 .band.bk{background-color:var(--ink);background-image:var(--noise);color:#fff}
 .band.bk h2{color:#fff}
-.band.rd{color:var(--ink)}
-.band.rd h2{color:var(--ink)}
+.band.rd{color:var(--cream)}
+.band.rd h2{color:var(--sahara)}.band.rd .lead{color:rgba(243,237,220,.9)}
 .band .lead{margin:16px 0 28px;max-width:520px;font-weight:500}
 .band.bk .lead{color:rgba(255,255,255,.85)}
 .band-ar{display:block;text-align:right;font-family:"Lalezar",sans-serif;font-size:29vw;line-height:.8;direction:rtl;pointer-events:none;user-select:none;margin:-8px 0 10px;position:relative;z-index:0;padding:0 20px}
 @media(min-width:860px){.band-ar{position:absolute;right:2%;top:30px;margin:0;padding:0;font-size:min(18vw,240px);opacity:.9}}
 .band.bk .band-ar{color:var(--bronze)}
-.band.rd{background-color:var(--sahara);background-image:var(--noise)}
-.band.rd .band-ar{color:var(--bronze);opacity:.4}
+.band.rd{background-color:var(--pine);background-image:var(--grain-l),var(--grain-d),radial-gradient(120% 100% at 50% 0%,#364B2D 0%,rgba(43,58,35,0) 65%),linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(0,0,0,.22))}
+.band.rd .band-ar{color:var(--bronze);opacity:.45}
 .band#visitanos .band-ar{color:var(--green);opacity:.22}
 .panel{background:var(--paper);border:2px solid var(--ink);padding:22px;color:var(--ink)}
 .bk .panel{background:#1B2617;border-color:#fff;color:#fff}
