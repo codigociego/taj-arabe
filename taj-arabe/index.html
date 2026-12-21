@@ -62,8 +62,9 @@ a{color:inherit}
 .hero{display:grid;grid-template-columns:1fr}
 .h-ar{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:40px 20px 28px;color:var(--cream);background-color:var(--pine);background-image:var(--noise)}
 .h-tag{font-family:"Lalezar",sans-serif;font-size:clamp(20px,4.6vw,26px);line-height:1.1;color:var(--sahara)}
-.hero h1{font-family:"Sketsa",serif;font-weight:400;font-size:clamp(100px,30vw,170px);line-height:1;color:var(--cream);margin:22px 0 6px;white-space:nowrap}
-.h-sub{font-family:"Lalezar",sans-serif;font-size:clamp(26px,6.5vw,38px);line-height:1.05;color:var(--cream);max-width:14em}
+.hero h1{font-family:"Lalezar",sans-serif;font-weight:400;font-size:clamp(40px,11vw,76px);line-height:1;color:var(--cream);margin:22px 0 0;max-width:11em}
+.hero h1 em{font-style:normal;color:var(--sahara)}
+.h-hours{margin-top:18px;font-size:14px;color:var(--cream);opacity:.85}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .h-ar .btn{border-color:var(--cream);color:var(--cream)}
 .h-ar .btn:hover{background:var(--cream);color:var(--pine)}
@@ -76,21 +77,11 @@ a{color:inherit}
 @media(min-width:860px){
   .hero{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);min-height:min(84vh,720px)}
   .h-ar{padding:48px 40px 36px max(36px,calc((100vw - 1080px)/2 + 20px))}
-  .hero h1{font-size:clamp(110px,11vw,170px)}
+  .hero h1{font-size:clamp(54px,5.4vw,84px)}
   .h-big{font-size:clamp(110px,10.5vw,170px)}
   .h-photo{border-top:0;border-left:16px solid var(--sahara);height:auto;max-height:none}
 }
-.facts{display:grid;grid-template-columns:1fr}
-@media(min-width:760px){.facts{grid-template-columns:repeat(3,1fr)}}
-.fact{padding:26px 20px;color:#fff}
 @media(min-width:760px){.fact{padding:32px max(24px,calc((100vw - 1080px)/6))}}
-.fact:nth-child(1){background-color:#0E0E0E;background-image:var(--noise)}
-.fact:nth-child(2){background-color:#1F7A4C;background-image:var(--noise)}
-.fact:nth-child(3){background-color:#E23B2E;background-image:var(--noise)}
-.fact small{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;opacity:.85;margin-bottom:8px}
-.fact small b{font-family:"Lalezar",sans-serif;font-size:22px;opacity:1}
-.fact p{font-size:19px;font-weight:700;line-height:1.3}
-.fact a{color:#fff;text-decoration:none;border-bottom:2px solid #fff}
 /* botones planos */
 .btn{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;height:54px;padding:0 24px;font-weight:700;font-size:15.5px;letter-spacing:.02em;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:transparent;transition:background .15s,color .15s}
 .btn::after{content:"→";font-size:18px;letter-spacing:0;transition:transform .15s}
@@ -196,8 +187,6 @@ input:focus,select:focus,textarea:focus{outline-offset:0}
 /* footer */
 footer{position:relative;overflow:hidden;color:var(--cream);font-size:15px;background-color:var(--pine);background-image:var(--noise)}
 footer .wrap{z-index:1;position:relative}
-.f-flag{display:grid;grid-template-columns:1fr 1fr 1fr;height:10px}
-.f-flag i:nth-child(1){background:#0E0E0E}.f-flag i:nth-child(2){background:#1F7A4C}.f-flag i:nth-child(3){background:#E23B2E}
 .f-grid{display:grid;gap:34px;padding:56px 0 8px}
 @media(min-width:760px){.f-grid{grid-template-columns:1.2fr 1fr 1fr;gap:48px}}
 .f-logo{font-family:"Sketsa",serif;font-size:64px;line-height:1;color:var(--cream)}
@@ -303,22 +292,17 @@ body.hasbar footer{padding-bottom:76px}
 </header>
 
 <section class="hero">
-  <div class="h-ar rd">
+  <div class="h-ar">
     <p class="h-tag">Restaurante árabe · Chapinero, Bogotá</p>
-    <h1>Taj Arabe</h1>
-    <p class="h-sub">El Medio Oriente a un clic de distancia</p>
+    <h1>El Medio Oriente <em>a un clic</em> de distancia</h1>
     <div class="cta">
-      <a class="btn primary" href="#menu">Ver el menú</a>
-      <a class="btn" href="#reservas">Reservar mesa</a>
+      <a class="btn primary" href="#reservas">Reservar mesa</a>
+      <a class="btn" href="#menu">Ver el menú</a>
     </div>
+    <p class="h-hours">Lunes a sábado 12 m. a 9 pm · Domingos 12 m. a 5 pm</p>
     <div class="h-big" aria-hidden="true" lang="ar">طاج عربي</div>
   </div>
   <div class="h-photo"><img src="img/hero-jerusalen.jpg" alt="Jerusalén al atardecer"></div>
-</section>
-<section class="facts">
-  <div class="fact"><small>Horario <b lang="ar">الدوام</b></small><p>Lunes a sábado, 12 m. a 9 pm<br>Domingos, 12 m. a 5 pm</p></div>
-  <div class="fact"><small>Dirección <b lang="ar">العنوان</b></small><p>Ak 7 #45-88, Chapinero<br>Bogotá</p></div>
-  <div class="fact"><small>Pedidos y reservas <b lang="ar">واتساب</b></small><p>WhatsApp<br><a href="https://wa.me/573177171058" target="_blank" rel="noopener">+57 317 717 1058</a></p></div>
 </section>
 
 
@@ -395,7 +379,6 @@ body.hasbar footer{padding-bottom:76px}
 </section>
 
 <footer>
-  <div class="f-flag" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap">
     <div class="f-grid">
       <div class="f-col">
