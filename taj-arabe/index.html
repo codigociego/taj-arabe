@@ -173,11 +173,19 @@ footer{padding:64px 0 0;text-align:center;color:rgba(243,237,220,.72);font-size:
 body.hasbar footer{padding-bottom:76px}
 .foot-addr{margin-bottom:34px}
 .foot-bottom{border-top:1px solid rgba(243,237,220,.16);padding:18px 0 22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px;font-size:12px;color:rgba(243,237,220,.55)}
-.design-by{display:inline-flex;align-items:center;gap:7px;color:rgba(243,237,220,.55);text-decoration:none;font-size:12px;transition:color .25s ease}
-.design-by:hover{color:var(--sahara)}
-.design-by svg{width:14px;height:14px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.design-by:hover svg{transform:rotate(180deg)}
-.design-by svg path,.design-by svg circle{fill:currentColor}
+.credit{display:inline-flex;align-items:center;gap:7px;color:rgba(255,255,255,.55);font-weight:500;font-size:13px;text-decoration:none;transition:color .3s}
+.credit .by{opacity:.7}
+.credit .iso{width:17px;height:15px;transition:transform .9s cubic-bezier(.65,0,.35,1)}
+.credit .nm{position:relative;overflow:hidden;display:inline-block;height:1.5em;line-height:1.5em}
+.credit .nm span{display:block;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.credit .nm span+span{position:absolute;left:0;top:0;transform:translateY(110%);color:#fff}
+.credit:hover{color:#fff}
+.credit:hover .iso{transform:rotate(360deg)}
+.credit:hover .nm span:first-child{transform:translateY(-110%)}
+.credit:hover .nm span+span{transform:translateY(0)}
+.credit.light{color:rgba(0,0,0,.5)}
+.credit.light:hover,.credit.light .nm span+span{color:#000}
+@media (prefers-reduced-motion:reduce){.credit .iso,.credit .nm span{transition:none}}
 @media(max-width:600px){.foot-bottom{flex-direction:column;justify-content:center;text-align:center;gap:10px}}
 .foot-brand{font-family:"Sketsa",serif;font-size:42px;line-height:1.05;color:var(--sahara);margin-bottom:6px}
 
@@ -359,9 +367,7 @@ body.hasbar footer{padding-bottom:76px}
     <div class="foot-addr">Ak 7 #45-88, Chapinero · Bogotá</div>
     <div class="foot-bottom">
       <span>© <span id="yr"></span> Taj Arabe. Todos los derechos reservados.</span>
-      <a class="design-by" href="https://www.codigociego.com" target="_blank" rel="noopener">Design by
-        <svg viewBox="0 0 309.23 305.76" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M258.15,174.24l49.42.09c-10.99,73.71-77.47,130.21-151.4,131.42-32.16.52-62.82-9.71-89.12-27.66C27.25,250.92,2.39,207.26.15,158.83c-1.82-39.46,12.7-78.15,39.2-107.32C66.38,21.77,103.3,3.44,143.42.41c27.49-2.08,54.18,3.93,78.78,15.67,51.54,24.87,85.16,76.15,87.03,133.4h-48.92c-1.3-38.76-23.72-73.08-58.32-90.29-17.49-8.58-36.4-12.36-55.71-11.01-52.41,3.65-93.89,44.85-97.43,97.17-3.74,55.22,36.8,103.4,90.73,111.01,54.63,7.71,106.37-27.48,118.58-82.12Z"/><circle cx="154.55" cy="152.68" r="55.53"/></svg>
-        Código Ciego</a>
+      <a class="credit" href="https://codigociego.com" target="_blank" rel="noopener" aria-label="Design by códigociego"><span class="by">Design by</span> <svg class="iso" viewBox="260 290 560 500" aria-hidden="true" focusable="false"><path fill="currentColor" d="M798.39,455.61h0c-10.43-16.42-24.530-29.7-41.91-39.47-17.43-9.8-37-14.77-58.16-14.770h-114.41c-.96-17.770-6.17-34.31-15.52-49.24-10.34-16.51-24.45-29.85-41.94-39.64-17.51-9.79-37.11-14.76-58.27-14.76h-86.5c-21.16,0-40.73,4.97-58.16,14.77-17.38,9.78-31.49,23.11-41.92,39.61-10.5,16.61-15.83,35.22-15.83,55.29v161.56c0,20.24,5.33,38.89,15.84,55.44,10.43,16.42,24.53,29.7,41.91,39.47,17.43,9.8,37,14.77,58.16,14.77h114.41c.96,17.77,6.17,34.31,15.52,49.24,10.34,16.51,24.45,29.85,41.94,39.64,17.51,9.79,37.11,14.76,58.27,14.76h86.5c21.16,0,40.73-4.97,58.16-14.77,17.38-9.78,31.49-23.11,41.92-39.61,10.5-16.61,15.83-35.22,15.83-55.29v-161.56c0-20.24-5.33-38.890-15.84-55.43ZM733.58,703.22c-9.82,8.72-21.35,12.96-35.26,12.96h-86.5c-14.07,0-25.63-4.24-35.37-12.95-9.55-8.55-14.19-18.49-14.19-30.38v-40.34c0-11.04-8.95-19.98-19.98-19.98h-160.6c-13.92,0-25.45-4.24-35.26-12.95-9.62-8.55-14.3-18.48-14.3-30.36v-162.08c0-11.88,4.68-21.81,14.3-30.36,9.82-8.72,21.35-12.96,35.26-12.96h86.5c14.07,0,25.63,4.24,35.37,12.95,9.54,8.55,14.18,18.49,14.18,30.38v40.34c0,11.04,8.95,19.98,19.98,19.98h160.6c13.92,0,25.45,4.24,35.26,12.95,9.62,8.55,14.3,18.48,14.3,30.36v162.08c0,11.88-4.68,21.81-14.3,30.36Z"/></svg><span class="nm" aria-hidden="true"><span>códigociego</span><span>códigociego</span></span></a>
     </div>
   </div>
 </footer>
