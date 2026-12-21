@@ -189,20 +189,12 @@ select{padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns=
 input:focus,select:focus,textarea:focus{outline-offset:0}
 
 /* footer */
-footer{position:relative;overflow:hidden;color:var(--cream);font-size:15px;background-color:var(--pine);background-image:var(--noise)}
-footer .wrap{z-index:1;position:relative}
-.f-grid{display:grid;gap:34px;padding:56px 0 8px}
 @media(min-width:760px){.f-grid{grid-template-columns:1.2fr 1fr 1fr;gap:48px}}
-.f-logo{font-family:"Sketsa",serif;font-size:64px;line-height:1;color:var(--cream)}
-.f-lema{margin-top:0;font-family:"Lalezar",sans-serif;font-size:22px;line-height:1.1;color:var(--sahara);max-width:12em}
-.f-col h4{display:flex;justify-content:space-between;align-items:baseline;font-family:"Lalezar",sans-serif;font-weight:400;font-size:24px;color:var(--sahara);border-bottom:2px solid var(--sahara);padding-bottom:8px;margin-bottom:14px}
-.f-col h4 b{font-weight:400;font-size:22px;color:var(--cream);opacity:.7}
-.f-col p{margin:0 0 12px;line-height:1.5}
-.f-col a{color:var(--cream);text-decoration:none;border-bottom:2px solid var(--bronze)}
-.f-soc{display:flex;gap:18px;flex-wrap:wrap}
-.f-big{position:relative;margin-top:84px;text-align:center;font-family:"Sketsa",serif;font-size:clamp(110px,26vw,340px);line-height:.95;color:var(--bronze);white-space:nowrap;padding-bottom:.18em;user-select:none}
-@media(max-width:600px){.f-big{margin-top:56px;padding-bottom:88px}}
-.foot-bottom{position:absolute;z-index:2;left:0;right:0;bottom:0;max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px;font-size:12px;color:#fff}
+footer{position:relative;overflow:hidden;padding:72px 0 0;color:rgba(255,255,255,.75);font-size:13px;background-color:var(--ink);background-image:var(--noise)}
+footer .wrap{z-index:1}
+.foot-logo{position:absolute;left:0;right:0;bottom:-.08em;text-align:center;font-family:"Sketsa",serif;font-size:clamp(130px,31vw,430px);line-height:.9;color:var(--bronze);pointer-events:none;user-select:none;white-space:nowrap}
+.foot-top{padding-bottom:clamp(170px,34vw,430px);font-size:14px;color:#fff}
+.foot-bottom{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px;font-size:12px;color:#fff;max-width:1080px;margin:0 auto}
 body.hasbar footer{padding-bottom:76px}
 .credit{display:inline-flex;align-items:center;gap:7px;color:rgba(255,255,255,.9);font-weight:500;font-size:13px;text-decoration:none;transition:color .3s}
 .credit .by{opacity:.7}
@@ -387,27 +379,13 @@ body.hasbar footer{padding-bottom:76px}
 </section>
 
 <footer>
+  <div class="foot-logo brand" aria-hidden="true">Taj Arabe</div>
   <div class="wrap">
-    <div class="f-grid">
-      <div class="f-col">
-        <p class="f-lema">El Medio Oriente a un clic de distancia</p>
-      </div>
-      <div class="f-col">
-        <h4>Visítanos <b lang="ar">زورونا</b></h4>
-        <p>Ak 7 #45-88, Chapinero<br>Bogotá, Colombia</p>
-        <p>Lunes a sábado, 12 m. a 9 pm<br>Domingos, 12 m. a 5 pm</p>
-      </div>
-      <div class="f-col">
-        <h4>Escríbenos <b lang="ar">واتساب</b></h4>
-        <p><a href="https://wa.me/573177171058" target="_blank" rel="noopener">+57 317 717 1058</a></p>
-        <p class="f-soc"><a href="https://www.instagram.com/taj_cocinaarabe" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@taj_cocinaarabe" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/t.a.tacosarabes" target="_blank" rel="noopener">Facebook</a></p>
-      </div>
+    <div class="foot-top"><div class="foot-addr">Ak 7 #45-88, Chapinero · Bogotá</div></div>
+    <div class="foot-bottom">
+      <span>© <span id="yr"></span> Taj Arabe. Todos los derechos reservados.</span>
+      <a class="credit" href="https://codigociego.com" target="_blank" rel="noopener" aria-label="Design by códigociego"><span class="by">Design by</span> <svg class="iso" viewBox="260 290 560 500" aria-hidden="true" focusable="false"><path fill="currentColor" d="M798.39,455.61h0c-10.43-16.42-24.530-29.7-41.91-39.47-17.43-9.8-37-14.77-58.16-14.770h-114.41c-.96-17.770-6.17-34.31-15.52-49.24-10.34-16.51-24.45-29.85-41.94-39.64-17.51-9.79-37.11-14.76-58.27-14.76h-86.5c-21.16,0-40.73,4.97-58.16,14.77-17.38,9.78-31.49,23.11-41.92,39.61-10.5,16.61-15.83,35.22-15.83,55.29v161.56c0,20.24,5.33,38.89,15.84,55.44,10.43,16.42,24.53,29.7,41.91,39.47,17.43,9.8,37,14.77,58.16,14.77h114.41c.96,17.77,6.17,34.31,15.52,49.24,10.34,16.51,24.45,29.85,41.94,39.64,17.51,9.79,37.11,14.76,58.27,14.76h86.5c21.16,0,40.73-4.97,58.16-14.77,17.38-9.78,31.49-23.11,41.92-39.61,10.5-16.61,15.83-35.22,15.83-55.29v-161.56c0-20.24-5.33-38.890-15.84-55.43ZM733.58,703.22c-9.82,8.72-21.35,12.96-35.26,12.96h-86.5c-14.07,0-25.63-4.24-35.37-12.95-9.55-8.55-14.19-18.49-14.19-30.38v-40.34c0-11.04-8.95-19.98-19.98-19.98h-160.6c-13.92,0-25.45-4.24-35.26-12.95-9.62-8.55-14.3-18.48-14.3-30.36v-162.08c0-11.88,4.68-21.81,14.3-30.36,9.82-8.72,21.35-12.96,35.26-12.96h86.5c14.07,0,25.63,4.24,35.37,12.95,9.54,8.55,14.18,18.49,14.18,30.38v40.34c0,11.04,8.95,19.98,19.98,19.98h160.6c13.92,0,25.45,4.24,35.26,12.95,9.62,8.55,14.3,18.48,14.3,30.36v162.08c0,11.88-4.68,21.81-14.3,30.36Z"/></svg><span class="nm" aria-hidden="true"><span>códigociego</span><span>códigociego</span></span></a>
     </div>
-  </div>
-  <div class="f-big brand" aria-hidden="true">Taj Arabe</div>
-  <div class="foot-bottom">
-    <span>© <span id="yr"></span> Taj Arabe. Todos los derechos reservados.</span>
-    <a class="credit" href="https://codigociego.com" target="_blank" rel="noopener" aria-label="Design by códigociego"><span class="by">Design by</span> <svg class="iso" viewBox="260 290 560 500" aria-hidden="true" focusable="false"><path fill="currentColor" d="M798.39,455.61h0c-10.43-16.42-24.530-29.7-41.91-39.47-17.43-9.8-37-14.77-58.16-14.770h-114.41c-.96-17.770-6.17-34.31-15.52-49.24-10.34-16.51-24.45-29.85-41.94-39.64-17.51-9.79-37.11-14.76-58.27-14.76h-86.5c-21.16,0-40.73,4.97-58.16,14.77-17.38,9.78-31.49,23.11-41.92,39.61-10.5,16.61-15.83,35.22-15.83,55.29v161.56c0,20.24,5.33,38.89,15.84,55.44,10.43,16.42,24.53,29.7,41.91,39.47,17.43,9.8,37,14.77,58.16,14.77h114.41c.96,17.77,6.17,34.31,15.52,49.24,10.34,16.51,24.45,29.85,41.94,39.64,17.51,9.79,37.11,14.76,58.27,14.76h86.5c21.16,0,40.73-4.97,58.16-14.77,17.38-9.78,31.49-23.11,41.92-39.61,10.5-16.61,15.83-35.22,15.83-55.29v-161.56c0-20.24-5.33-38.890-15.84-55.43ZM733.58,703.22c-9.82,8.72-21.35,12.96-35.26,12.96h-86.5c-14.07,0-25.63-4.24-35.37-12.95-9.55-8.55-14.19-18.49-14.19-30.38v-40.34c0-11.04-8.95-19.98-19.98-19.98h-160.6c-13.92,0-25.45-4.24-35.26-12.95-9.62-8.55-14.3-18.48-14.3-30.36v-162.08c0-11.88,4.68-21.81,14.3-30.36,9.82-8.72,21.35-12.96,35.26-12.96h86.5c14.07,0,25.63,4.24,35.37,12.95,9.54,8.55,14.18,18.49,14.18,30.38v40.34c0,11.04,8.95,19.98,19.98,19.98h160.6c13.92,0,25.45,4.24,35.26,12.95,9.62,8.55,14.3,18.48,14.3,30.36v162.08c0,11.88-4.68,21.81-14.3,30.36Z"/></svg><span class="nm" aria-hidden="true"><span>códigociego</span><span>códigociego</span></span></a>
   </div>
 </footer>
 
