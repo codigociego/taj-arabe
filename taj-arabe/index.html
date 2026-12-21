@@ -90,21 +90,12 @@ a{color:inherit}
 .ic-link{margin-top:auto;align-self:flex-start;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--bronze)}
 html,body{overflow-x:clip;max-width:100%}
 .hero,.band,footer,.infocards{overflow-x:clip}
-/* animaciones de entrada y salida */
-.rv.rv{opacity:0;transform:translate3d(0,46px,0);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),clip-path .9s cubic-bezier(.2,.7,.2,1),background .25s;transition-delay:0s}
-.rv.rv.out{transform:translate3d(0,-34px,0)}
-.rv.rv[data-rv=left]{transform:translate3d(-70px,0,0)}
-.rv.rv[data-rv=right]{transform:translate3d(70px,0,0)}
-.rv.rv[data-rv=zoom]{transform:scale(.9) translate3d(0,30px,0)}
-.rv.rv[data-rv=clip]{opacity:1;transform:translate3d(0,28px,0);clip-path:inset(0 0 105% 0)}
-.rv.rv[data-rv=wipe]{opacity:1;transform:none;clip-path:inset(0 0 0 100%)}
-.rv.rv[data-rv=photo]{opacity:1;transform:scale(1.08);clip-path:inset(0 0 0 100%);transition-duration:1.1s,1.4s,1.1s,.25s}
-.rv.rv.in{opacity:1;transform:none;clip-path:inset(0 0 0 0);transition-delay:var(--d,0s)}
-.rv.rv[data-rv=clip].in{clip-path:inset(-10% -5% -10% -5%)}
-.rv.rv[data-rv=clip].out{clip-path:inset(105% 0 0 0);transform:translate3d(0,-20px,0)}
-.rv.rv[data-rv=wipe].out{clip-path:inset(0 100% 0 0)}
-.rv.rv[data-rv=photo].out{clip-path:inset(0 100% 0 0);transform:scale(1.05)}
-@media(prefers-reduced-motion:reduce){.rv.rv{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}}
+/* animaciones de entrada y salida (suaves) */
+.rv.rv{opacity:0;transform:translate3d(0,14px,0);transition:opacity .6s ease,transform .6s ease,background .25s;transition-delay:0s}
+.rv.rv.out{transform:translate3d(0,-8px,0)}
+.rv.rv[data-rv=fade]{transform:none}
+.rv.rv.in{opacity:1;transform:none;transition-delay:var(--d,0s)}
+@media(prefers-reduced-motion:reduce){.rv.rv{opacity:1!important;transform:none!important;transition:none!important}}
 /* botones planos */
 .btn{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;height:54px;padding:0 24px;font-weight:700;font-size:15.5px;letter-spacing:.02em;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:transparent;transition:background .15s,color .15s}
 .btn::after{content:"→";font-size:18px;letter-spacing:0;transition:transform .15s}
@@ -761,17 +752,16 @@ $("#links").addEventListener("click", () => topEl.classList.remove("open"));
     const idx = el.parentElement ? [...el.parentElement.children].indexOf(el) : i;
     el.style.setProperty("--d", Math.min(idx * step, cap) + "ms");
   });
-  rv(".hero .h-tag", "", 120); rv(".hero h1", "clip", 0); rv(".hero .cta", "", 0); rv(".h-photo", "photo", 0);
-  rv(".infocards .ic", "zoom", 110);
-  rv("#menu .cat-hd", "clip", 0); rv("#menu .note", "", 0);
-  rv("#menu .card", "zoom", 70, 280); rv("#menu .item", "", 50, 250);
-  rv(".band .band-ar", "wipe", 0); rv(".band h2", "clip", 0); rv(".band .lead", "", 0);
-  rv(".band .panel", "zoom", 120); rv(".band .btn", "", 0);
-  rv("footer .f-col", "", 120); rv("footer .f-ar", "clip", 0);
+  rv(".hero .h-tag, .hero h1, .hero .cta, .h-photo", "fade", 90, 270); document.querySelectorAll(".hero .rv").forEach(e => e.dataset.once = "1");
+  rv(".infocards .ic", "", 60, 180);
+  rv("#menu .cat-hd", "", 0); rv("#menu .note", "", 0);
+  rv("#menu .card", "", 40, 160); rv("#menu .item", "", 30, 120);
+  rv(".band h2", "", 0); rv(".band .lead", "", 0); rv(".band .panel", "", 70, 140);
+  rv("footer .f-col", "", 70, 140);
   const io2 = new IntersectionObserver(es => es.forEach(e => {
     const el = e.target;
     if (e.isIntersecting) { el.classList.remove("out"); el.classList.add("in"); }
-    else { el.classList.remove("in"); el.classList.toggle("out", e.boundingClientRect.top < 0); }
+    else if (!el.dataset.once) { el.classList.remove("in"); el.classList.toggle("out", e.boundingClientRect.top < 0); }
   }), {rootMargin: "-6% 0px -4% 0px", threshold: 0});
   document.querySelectorAll(".rv").forEach(el => io2.observe(el));
 })();
