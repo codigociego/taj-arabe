@@ -378,13 +378,13 @@ const MENU = [
   {n:"Kibbes con hummus", d:"3 empanadas árabes rellenas de carne molida, con corteza de trigo, acompañadas de hummus.", p:22000, img:"kibbes-h"},
   {n:"Indios", d:"5 hojas de uva rellenas de arroz, carne molida y verduras, con salsa de ajo.", p:16000, img:"indios-h"},
   {n:"Ensalada fattoush", d:"Ensalada árabe con rábanos, pepino, tomate, cebolla, lechuga, queso y chips de tortilla frita, con aceite de oliva, limón y zaatar.", p:10000, img:"fattoush"},
-  {n:"Hongos gourmet salteados", d:"Hongos frescos salteados con mantequilla, ajo, cebolla, tomate y queso.", p:11000}
+  {n:"Hongos gourmet salteados", d:"Hongos frescos salteados con mantequilla, ajo, cebolla, tomate y queso.", p:11000, img:"hongos-salteados"}
  ]},
  {id:"especiales", name:"Platos especiales", items:[
   {n:"Plato mixto árabe", d:"Picada árabe para una persona: 1 indio, 1 kibbe, 2 falafel, hummus, 1 kafta de res, ensalada tabulé, arroz árabe con almendra y carne molida, y pan pita.", p:49000, img:"mixto-h", o:PLATO},
   {n:"Maqluba", d:"Plato palestino de arroz, pollo, berenjena, papa y tomate, con salsa de ajo.", p:47000, img:"maqluba-h", o:PLATO},
   {n:"Brochetas kebab", d:"Brochetas de res y pollo con verduras y 2 acompañamientos a tu elección.", p:43000, img:"brochetas-kebab", o:[G.brochetaSides, G.bebida, G.extraB]},
-  {n:"Salmón en salsa de naranja", d:"Salmón en salsa de naranja con arroz y ensalada.", p:51000, o:[G.bebida, G.extraB]},
+  {n:"Salmón en salsa de naranja", d:"Salmón en salsa de naranja con arroz y ensalada.", p:51000, img:"salmon-naranja", o:[G.bebida, G.extraB]},
   {n:"Mezza árabe para 2", d:"Picada para 2 personas: 2 indios, 2 kibbes, 4 falafel, 1 kafta, hummus, arroz árabe con carne y almendras, y pan pita.", p:91000, img:"mezza-arabe", o:[G.bebida]},
   {n:"Sultan's New York", d:"Corte New York de res de 300 g a la parrilla, con ensalada y dip de hummus con pan pita.", p:43000, img:"sultan-ny", o:PLATO}
  ]},
@@ -399,7 +399,7 @@ const MENU = [
  {id:"rapida", name:"Comida rápida", items:[
   {n:"Hamburguesa de falafel", d:"130 g de croqueta de falafel con hummus, vegetales frescos, queso pera, aro de cebolla y berenjena, en pan artesanal.", p:30000, img:"hamburguesa-falafel", o:COMBO},
   {n:"Hamburguesa de res", d:"130 g de kafta (carne de res árabe) con hummus, vegetales frescos, queso pera, aro de cebolla y berenjena, en pan artesanal.", p:30000, img:"hamburguesa-res", o:COMBO},
-  {n:"Shawarmi-papas", d:"Papas a la francesa con la carne del trompo, queso, salsa de ajo y vegetales al gusto.", p:28000, o:[G.acomp, G.bebida, G.extraA]},
+  {n:"Shawarmi-papas", d:"Papas a la francesa con la carne del trompo, queso, salsa de ajo y vegetales al gusto.", p:28000, img:"shawarmi-papas", o:[G.acomp, G.bebida, G.extraA]},
   {n:"Tacos árabes", d:"Pan pita con carne del día preparada en el horno de shawarma. Precio por unidad.", p:7000, img:"tacos-arabes", o:[G.bebida, G.extraA]}
  ]},
  {id:"acompana", name:"Acompáñalo", note:"Agranda tus papas por $3.000 más al armar tu pedido.", items:[
@@ -409,7 +409,7 @@ const MENU = [
  ]},
  {id:"postres", name:"Postres", items:[
   {n:"Mamul", d:"Galleta tradicional árabe rellena de dátiles.", p:6000},
-  {n:"Baklava", d:"Postre tradicional árabe, crocante, relleno de nueces y bañado en almíbar.", p:6500, o:[G.helado]}
+  {n:"Baklava", d:"Postre tradicional árabe, crocante, relleno de nueces y bañado en almíbar.", p:6500, img:"baklava", o:[G.helado]}
  ]},
  {id:"bebidas", name:"Bebidas", items:[
   {n:"Soda artesanal", d:"", p:7500}, {n:"Hatsu 400 ml", d:"", p:7000}, {n:"Gaseosa en lata", d:"", p:5500},
