@@ -60,25 +60,21 @@ a{color:inherit}
 .bkb{background-color:var(--ink);background-image:var(--noise)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .hero{display:grid;grid-template-columns:1fr}
-.h-ar{position:relative;overflow:hidden;min-height:92vw;padding:22px 20px 0;color:var(--ink)}
-.h-tag{font-family:"Lalezar",sans-serif;font-size:22px;line-height:1.05;color:#fff;letter-spacing:.02em}
-.hero h1{position:absolute;right:-2%;bottom:-.02em;left:0;font-family:"Lalezar",sans-serif;font-weight:400;font-size:min(44vw,330px);line-height:.8;color:var(--ink);text-align:right;direction:rtl;display:flex;flex-direction:column;align-items:flex-start;padding-left:2%}
-.hero h1 span{display:block}
-.h-photo{position:relative;border-top:14px solid var(--green);height:62vw;max-height:420px;background:var(--ink);overflow:hidden}
-.h-photo img{width:100%;height:100%;object-fit:cover;object-position:58% 62%;filter:grayscale(1) contrast(1.12) brightness(.95)}
-.h-photo::after{content:"";position:absolute;inset:0;background:var(--bronze);mix-blend-mode:multiply;opacity:.35}
-.h-msg{background-color:var(--paper);background-image:var(--noise);padding:30px 20px 36px}
-.slogan{font-family:"Lalezar",sans-serif;font-weight:400;font-size:clamp(40px,10.5vw,64px);line-height:.95;color:var(--ink)}
-.slogan em{font-style:normal;color:var(--bronze)}
-.slogan-ar{font-family:"Lalezar",sans-serif;font-size:clamp(24px,6vw,32px);color:var(--green);margin-top:12px;line-height:1.2}
+.h-ar{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:40px 20px 0;color:var(--ink)}
+.h-tag{font-family:"Lalezar",sans-serif;font-size:clamp(20px,4.6vw,26px);line-height:1.1;color:#fff}
+.hero h1{font-family:"Sketsa",serif;font-weight:400;font-size:clamp(100px,30vw,170px);line-height:1;color:var(--paper);margin:22px 0 4px;white-space:nowrap}
+.h-sub{font-family:"Lalezar",sans-serif;font-size:clamp(26px,6.5vw,38px);line-height:1.05;color:var(--ink);max-width:14em}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.h-big{margin-top:auto;padding-top:28px;font-family:"Lalezar",sans-serif;font-size:min(36vw,190px);line-height:.78;color:var(--ink);direction:rtl;text-align:right;white-space:nowrap;margin-bottom:-.12em;margin-right:-1%}
+.h-photo{position:relative;border-top:14px solid var(--green);height:70vw;max-height:440px;background:var(--ink);overflow:hidden}
+.h-photo img{width:100%;height:100%;object-fit:cover;object-position:58% 60%;filter:grayscale(1) contrast(1.12) brightness(.95)}
+.h-photo::after{content:"";position:absolute;inset:0;background:var(--bronze);mix-blend-mode:multiply;opacity:.3}
 @media(min-width:860px){
-  .hero{grid-template-columns:7fr 5fr;grid-template-rows:1fr auto;min-height:min(80vh,640px)}
-  .h-ar{grid-row:1/3;min-height:0;padding:34px 36px 0}
-  .hero h1{font-size:min(23vw,300px);right:2%;bottom:-.04em}
-  .h-photo{border-top:0;border-left:16px solid var(--green);height:auto;max-height:none;min-height:300px}
-  .h-msg{padding:34px 40px 40px}
-  .slogan{font-size:clamp(44px,4.6vw,66px)}
+  .hero{grid-template-columns:7fr 5fr;min-height:min(82vh,680px)}
+  .h-ar{padding:44px 36px 0 max(36px,calc((100vw - 1080px)/2 + 20px))}
+  .hero h1{font-size:clamp(110px,11.5vw,170px)}
+  .h-big{font-size:min(15vw,200px)}
+  .h-photo{border-top:0;border-left:16px solid var(--green);height:auto;max-height:none}
 }
 /* botones planos */
 .btn{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;height:54px;padding:0 24px;font-weight:700;font-size:15.5px;letter-spacing:.02em;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:transparent;transition:background .15s,color .15s}
@@ -283,18 +279,16 @@ body.hasbar footer{padding-bottom:76px}
 
 <section class="hero">
   <div class="h-ar rd">
-    <p class="h-tag">Restaurante árabe<br>Chapinero · Bogotá</p>
-    <h1><span class="sr">Taj Arabe</span><span aria-hidden="true" lang="ar">طاج</span><span aria-hidden="true" lang="ar">عربي</span></h1>
-  </div>
-  <div class="h-photo"><img src="img/hero-jerusalen.jpg" alt="Jerusalén al atardecer"></div>
-  <div class="h-msg">
-    <p class="slogan">El Medio Oriente <em>a un clic</em> de distancia</p>
-    <p class="slogan-ar" lang="ar" dir="rtl">الشرق الأوسط على بعد نقرة</p>
+    <p class="h-tag">Restaurante árabe · Chapinero, Bogotá</p>
+    <h1>Taj Arabe</h1>
+    <p class="h-sub">El Medio Oriente a un clic de distancia</p>
     <div class="cta">
       <a class="btn primary" href="#menu">Ver el menú</a>
       <a class="btn" href="#reservas">Reservar mesa</a>
     </div>
+    <div class="h-big" aria-hidden="true" lang="ar">طاج عربي</div>
   </div>
+  <div class="h-photo"><img src="img/hero-jerusalen.jpg" alt="Jerusalén al atardecer"></div>
 </section>
 
 <div id="menuwrap">
