@@ -240,19 +240,19 @@ body.hasbar footer{padding-bottom:76px}
 .bar .bt{font-size:18px;display:flex;align-items:center;gap:10px}
 
 /* modal + carrito */
-.ov{position:fixed;inset:0;z-index:50;background:rgba(30,41,24,.78);display:none;align-items:flex-end;justify-content:center}
+.ov{position:fixed;inset:0;z-index:50;overscroll-behavior:contain;background:rgba(30,41,24,.78);display:none;align-items:flex-end;justify-content:center}
 .ov.show{display:flex}
 @media(min-width:700px){.ov{align-items:center}}
-.sheet{position:relative;background:var(--cream);color:var(--ink);width:100%;max-width:560px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
+.sheet{position:relative;background:var(--cream);color:var(--ink);width:100%;max-width:560px;max-height:calc(100% - 10px);display:flex;flex-direction:column;overflow:hidden}
 @media(min-width:700px){.sheet{max-height:92vh;max-width:420px}.sheet .hd img.cover{max-height:min(525px,58vh)}}
 .sheet .hd{position:relative}
 .sheet .hd.noimg{height:46px}
 .sheet .hd{flex:none;overflow:hidden;background:var(--pine)}
 .sheet .hd:not(.noimg)::before{content:"";position:absolute;inset:0;background:var(--bg) center/cover;filter:blur(24px) brightness(.85) saturate(1.1);transform:scale(1.25)}
-.sheet .hd img.cover{position:relative;display:block;width:100%;height:auto;max-height:min(125vw,52vh);object-fit:cover}
+.sheet .hd img.cover{position:relative;display:block;width:100%;height:auto;max-height:min(125vw,46svh);object-fit:cover}
 .x{position:absolute;top:10px;right:10px;z-index:2;width:34px;height:34px;background:var(--pine);color:var(--cream);font-size:15px}
 .sheet .hd .x{box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
-.sheet .bd{overflow-y:auto;padding:20px 20px 8px}
+.sheet .bd{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:20px 20px 8px}
 .sheet h3.t{font-size:24px;line-height:1.2;color:var(--pine)}
 .sheet .d{color:var(--muted);font-size:14.5px;margin:6px 0 4px}
 .grp{margin-top:22px}
@@ -578,7 +578,7 @@ function showAdded(name){
     </div>
     <div class="ft"><button class="alt" data-close>Seguir pidiendo</button>
       <button class="go" data-cart>Ver pedido · <span id="addedTotal">${cop(total())}</span></button></div>`;
-  $("#ovAdded").classList.add("show"); document.body.style.overflow = "hidden";
+  $("#ovAdded").classList.add("show"); lockScroll();
 }
 $("#sheetAdded").addEventListener("click", e => {
   if (e.target.closest("[data-close]")) return closeAll();
@@ -616,7 +616,7 @@ function openItem(it){
       <div class="qty"><button data-q="-1" aria-label="Menos">−</button><span id="qv">1</span><button data-q="1" aria-label="Más">+</button></div>
       <button class="go" id="goAdd"></button>
     </div>`;
-  $("#ovItem").classList.add("show"); document.body.style.overflow = "hidden";
+  $("#ovItem").classList.add("show"); lockScroll();
   upd();
 }
 function itemPrice(){
@@ -685,7 +685,7 @@ function openCart(){
       <div class="ft"><div class="ftt"><small>Total</small><b>${cop(total())}</b></div>
         <button class="go" type="submit" form="ordForm">Enviar por WhatsApp</button></div>`;
   }
-  $("#ovCart").classList.add("show"); document.body.style.overflow = "hidden";
+  $("#ovCart").classList.add("show"); lockScroll();
 }
 $("#sheetCart").addEventListener("click", e => {
   if (e.target.closest("[data-close]")) return closeAll();
@@ -716,7 +716,10 @@ $("#sheetCart").addEventListener("submit", e => {
   openWA(wa(t));
 });
 $("#barBtn").onclick = openCart;
-function closeAll(){ document.querySelectorAll(".ov").forEach(o => o.classList.remove("show")); document.body.style.overflow = ""; }
+let lockY = 0, locked = false;
+function lockScroll(){ if (locked) return; locked = true; lockY = scrollY; document.documentElement.style.scrollBehavior = "auto"; document.body.style.cssText += `;position:fixed;top:${-lockY}px;left:0;right:0;width:100%;overflow:hidden`; }
+function unlockScroll(){ if (!locked) return; locked = false; const b = document.body.style; b.position = b.top = b.left = b.right = b.width = b.overflow = ""; scrollTo(0, lockY); document.documentElement.style.scrollBehavior = ""; }
+function closeAll(){ document.querySelectorAll(".ov").forEach(o => o.classList.remove("show")); unlockScroll(); }
 document.querySelectorAll(".ov").forEach(o => o.addEventListener("click", e => { if (e.target === o) closeAll(); }));
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeAll(); });
 refresh();
