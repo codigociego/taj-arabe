@@ -571,7 +571,7 @@ const UPSELL = [
 function showAdded(name){
   const sh = $("#sheetAdded");
   sh.innerHTML = `<button class="x" data-close aria-label="Cerrar">✕</button>
-    <div class="bd"><p class="okk">✓ Agregado a tu pedido</p><h3 class="t" style="margin-top:6px">${esc(name)}</h3>
+    <div class="bd">${name ? `<p class="okk">✓ Agregado a tu pedido</p><h3 class="t" style="margin-top:6px">${esc(name)}</h3>` : `<h3 class="t">¿Algo más para tu pedido?</h3><p class="d">Bebidas, papas y postres para sumar con un toque.</p>`}
       <div class="up">${UPSELL.map(([t, rows]) => `<h4>${t}</h4>` + rows.map(([n, p]) => `
         <div class="upr"><span class="n">${n}</span><span class="p">${cop(p)}</span><button data-quick="${esc(n)}" data-p="${p}">Agregar</button></div>`).join("")).join("")}</div>
       <p class="hint" style="margin-top:14px">¿Prefieres otra bebida, jugo o postre? Toca "Seguir pidiendo" y búscalo en el menú.</p>
@@ -673,7 +673,7 @@ function openCart(){
           ${l.o.length || l.note ? `<span class="o">${esc(l.o.join(" · "))}${l.note ? (l.o.length ? " · " : "") + "“" + esc(l.note) + "”" : ""}</span>` : ""}
           <div class="ctl"><div class="qty"><button data-m="${i}" data-d="-1" aria-label="Menos">−</button><span>${l.q}</span><button data-m="${i}" data-d="1" aria-label="Más">+</button></div>
           <button class="rm" data-rm="${i}">Quitar</button></div></div>`).join("")}</div>
-      <button class="btn more" data-close>+ Agregar algo más (bebida, papas, postre)</button>
+      <button class="btn more" data-more>+ Agregar algo más (bebida, papas, postre)</button>
       <p class="hint" style="margin-top:16px">Completa tus datos y envía el pedido por WhatsApp. El valor del domicilio se confirma por el mismo chat.</p>
       <form class="f" id="ordForm" style="margin-top:14px">
         <label class="l">Tu nombre<input name="n" required autocomplete="name" value="${esc(store("taj_name"))}"></label>
@@ -689,6 +689,7 @@ function openCart(){
 }
 $("#sheetCart").addEventListener("click", e => {
   if (e.target.closest("[data-close]")) return closeAll();
+  if (e.target.closest("[data-more]")) { closeAll(); return showAdded(null); }
   const m = e.target.closest("[data-m]"), r = e.target.closest("[data-rm]");
   if (m){ const l = cart[+m.dataset.m]; l.q += +m.dataset.d; if (l.q < 1) cart.splice(+m.dataset.m, 1); refresh(); keepScroll(); }
   if (r){ cart.splice(+r.dataset.rm, 1); refresh(); keepScroll(); }
